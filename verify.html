@@ -7,34 +7,33 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#0a1128;overflow:hidden}
-iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none;filter:blur(1px)}
+iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none}
 .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);display:flex;justify-content:center;align-items:center;padding:15px;z-index:10}
 .card{background:white;color:black;width:100%;max-width:440px;border-radius:22px;padding:25px;text-align:center;position:relative}
-.close{position:absolute;top:12px;right:15px;font-size:24px;font-weight:bold;cursor:pointer;text-decoration:none;color:#000;background:#f1f5f9;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.close{position:absolute;top:12px;right:15px;font-size:24px;font-weight:bold;text-decoration:none;color:#000;background:#f1f5f9;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .card h2{font-size:28px;font-weight:900;margin-top:10px}
 .footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:12px}
 </style>
 </head>
 <body>
-<iframe src=https://adhixxtech01.github.io/AdhixxTech/?v=2</iframe>
+<iframe src="https://adhixxtech01.github.io/AdhixxTech/?v=2"></iframe>
 <div class="overlay">
 <div class="card">
-<a class="close" href=https://adhixxtech01.github.io/AdhixxTech/?v=2>✕</a>
+<a class="close" href="https://adhixxtech01.github.io/AdhixxTech/?v=2">✕</a>
 <h2>Certificate Verified</h2>
 <div id="result" style="text-align:left;border:1.5px solid #e2e8f0;border-radius:15px;padding:18px;margin-top:15px"></div>
 <div class="footer">Verified by ADHIXX TECHNOLOGIES</div>
 </div>
 </div>
 <script>
-window.onload=function(){
-  var p=new URLSearchParams(window.location.search);
-  var name=p.get("name")||"";
-  var domain=p.get("domain")||"";
-  var duration=p.get("duration")||"";
-  var date=p.get("date")||"";
-  var r=document.getElementById("result");
-  r.innerHTML="<div style='display:flex;gap:12px'><div style='font-size:30px;background:#dcfce7;min-width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center'>✅</div><div><b style='font-size:24px'>"+name+"</b><br><span style='background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:8px'>✔ Verified</span><br><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block'>💼 "+domain+"</span><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px'>⏳ "+duration+"</span><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px'>📅 "+date+"</span><div style='color:#16a34a;text-align:center;font-weight:900;margin-top:14px'>Verified & Certified</div></div></div>";
-};
+var p=new URLSearchParams(window.location.search);
+var name=p.get("name")||"";
+var domain=p.get("domain")||"";
+var duration=p.get("duration")||"";
+var date=p.get("date")||"";
+var r=document.getElementById("result");
+r.innerHTML="<div style='display:flex;gap:12px'><div style='font-size:30px;background:#dcfce7;min-width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center'>✅</div><div><b style='font-size:24px'>"+name+"</b><br><span style='background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:8px'>✔ Verified</span><br><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block'>💼 "+domain+"</span><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px'>⏳ "+duration+"</span><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px'>📅 "+date+"</span><div style='color:#16a34a;text-align:center;font-weight:900;margin-top:14px'>Verified & Certified</div></div></div>";
 </script>
 </body>
 </html>
+
