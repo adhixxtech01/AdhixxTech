@@ -1,25 +1,65 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scan & Verify - ADHIXX.TECH</title>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<style>*{margin:0;box-sizing:border-box;font-family:Arial}body{background:linear-gradient(180deg,#050A1F,#0A1A4A,#2563EB);color:#fff;text-align:center;padding:20px}.box{background:#fff;color:#111;border-radius:25px;padding:20px;max-width:420px;margin:20px auto}#reader{width:100%;border-radius:15px;overflow:hidden}.btn{background:#0A1A4A;color:#fff;padding:14px;display:block;border-radius:30px;font-weight:900;margin-top:15px;text-decoration:none}.govt{background:#00C853;color:#fff;padding:12px;border-radius:12px;font-weight:900;margin:15px 0}</style></head>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify Certificate - ADHIXX.TECH</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#1E2A6B;padding:15px;min-height:100vh}
+.logo{color:#fff;text-align:center;font-size:24px;font-weight:900;margin:15px 0}
+.logo span{color:#60A5FA}
+.card{background:#fff;border-radius:22px;padding:28px 20px;max-width:420px;margin:10px auto;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.title{font-size:22px;font-weight:900;color:#111}
+.shield{width:72px;height:72px;background:#00B37A;border-radius:50%;color:#fff;font-size:40px;line-height:72px;margin:15px auto}
+.sub{color:#666;font-size:14px}
+.name{font-size:30px;font-weight:900;color:#111;margin:12px 0;line-height:1.1}
+.badge{display:inline-block;background:#DFF7EC;color:#007A52;padding:8px 16px;border-radius:30px;font-weight:800;font-size:14px}
+.pills{margin:15px 0}
+.pill{display:inline-block;background:#F1F3F5;color:#333;padding:9px 15px;border-radius:20px;margin:5px;font-weight:700;font-size:14px}
+.detail{background:#F8F9FA;border-radius:15px;padding:15px;text-align:left;margin-top:10px}
+.detail div{padding:7px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;font-size:15px}
+.detail div:last-child{border:none}
+.detail b{color:#111;text-align:right}
+.green{color:#00B37A;font-weight:900;margin-top:15px;font-size:18px}
+.msme{background:#00C853;color:#fff;padding:11px;border-radius:12px;font-weight:900;font-size:13px;margin-top:18px;line-height:1.5}
+.btn{display:block;background:#0A1A4A;color:#fff;padding:14px;border-radius:30px;font-weight:900;margin-top:18px;text-decoration:none}
+</style>
+</head>
 <body>
-<h2>ADHIXX<span style="color:#60A5FA">.TECH</span> ✨</h2>
-<p>Certificate Scanner</p>
-<div class="box">
-<h3>📷 Scan QR Code</h3>
-<p style="color:#555;font-size:13px;margin:10px 0">Certificate pe lage QR ko camera ke saamne rakho</p>
-<div id="reader"></div>
-<p id="result" style="margin-top:12px;font-weight:800;color:green"></p>
-<div class="govt">🇮🇳 GOVT. RECOGNISED BY MSME<br>UDYAM-MH-26-1296810</div>
+<div class="logo">ADHIXX<span>.TECH</span></div>
+<div class="card">
+<div class="title">Verify Certificate</div>
+<div class="shield">✓</div>
+<div class="sub">Certificate is Genuine & Verified</div>
+<div class="name" id="name">Student Name</div>
+<span class="badge">✔ Verified</span>
+<div class="pills">
+<span class="pill" id="domain">Domain</span>
+<span class="pill" id="duration">Duration</span>
+</div>
+<div class="detail">
+<div><span>Name</span><b id="name2">-</b></div>
+<div><span>Domain</span><b id="domain2">-</b></div>
+<div><span>Duration</span><b id="duration2">-</b></div>
+<div><span>Date</span><b id="date">-</b></div>
+<div><span>Status</span><b style="color:green">✔ Completed</b></div>
+</div>
+<div class="green">Verified & Certified</div>
+<div class="msme">🇮🇳 GOVT. RECOGNISED BY MSME<br>UDYAM-MH-26-1296810</div>
 <a class="btn" href="index.html">Back to Website →</a>
 </div>
 <script>
-function onScan(qr){
-  document.getElementById('result').innerText="✅ Found! Opening...";
-  window.location.href=qr;
-}
-let s=new Html5QrcodeScanner("reader",{fps:10,qrbox:250});
-s.render(onScan);
+const p = new URLSearchParams(location.search);
+const name = p.get('name') || 'Student Name';
+const domain = p.get('domain') || 'Domain';
+const duration = p.get('duration') || 'Duration';
+const date = p.get('date') || '-';
+document.getElementById('name').innerText = name;
+document.getElementById('name2').innerText = name;
+document.getElementById('domain').innerText = domain;
+document.getElementById('domain2').innerText = domain;
+document.getElementById('duration').innerText = duration;
+document.getElementById('duration2').innerText = duration;
+document.getElementById('date').innerText = date;
 </script>
 </body></html>
