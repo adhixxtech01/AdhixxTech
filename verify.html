@@ -13,6 +13,10 @@ iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none}
 .close{position:absolute;top:12px;right:15px;font-size:24px;font-weight:bold;text-decoration:none;color:#000;background:#f1f5f9;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .card h2{font-size:28px;font-weight:900;margin-top:10px}
 .footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:12px}
+.row{text-align:left;padding:12px 0;border-bottom:1px solid #e2e8f0;font-size:17px}
+.row:last-child{border-bottom:none}
+.label{color:#64748b;font-size:14px;display:block}
+.value{font-weight:800;font-size:19px;color:#0f172a}
 </style>
 </head>
 <body>
@@ -32,8 +36,7 @@ var domain=p.get("domain")||"";
 var duration=p.get("duration")||"";
 var date=p.get("date")||"";
 var r=document.getElementById("result");
-r.innerHTML="<div style='display:flex;gap:12px'><div style='font-size:30px;background:#dcfce7;min-width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center'>✅</div><div><b style='font-size:24px'>"+name+"</b><br><span style='background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:8px'>✔ Verified</span><br><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block'>💼 "+domain+"</span><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px'>⏳ "+duration+"</span><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px'>📅 "+date+"</span><div style='color:#16a34a;text-align:center;font-weight:900;margin-top:14px'>Verified & Certified</div></div></div>";
+r.innerHTML="<div style='text-align:center'><div style='font-size:32px;background:#dcfce7;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto'>✅</div><div style='font-size:24px;font-weight:900;margin-top:8px'>"+name+"</div><div style='background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:8px'>✔ Verified</div></div><div class='row'><span class='label'>Name</span><span class='value'>"+name+"</span></div><div class='row'><span class='label'>Domain</span><span class='value'>"+domain+"</span></div><div class='row'><span class='label'>Duration</span><span class='value'>"+duration+"</span></div><div class='row'><span class='label'>Date</span><span class='value'>"+date+"</span></div><div style='color:#16a34a;text-align:center;font-weight:900;margin-top:14px'>Verified & Certified</div>";
 </script>
 </body>
 </html>
-
