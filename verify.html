@@ -3,16 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADHIXX TECH - Verified</title>
+<title>ADHIXX TECH - Certificate Verified</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#0a1128;overflow:hidden}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0a1128;overflow:hidden}
 iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none}
-.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);display:flex;justify-content:center;align-items:center;padding:15px;z-index:10}
-.card{background:white;color:black;width:100%;max-width:440px;border-radius:22px;padding:25px;text-align:center;position:relative}
-.close{position:absolute;top:12px;right:15px;font-size:24px;font-weight:bold;text-decoration:none;color:#000;background:#f1f5f9;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.card h2{font-size:28px;font-weight:900;margin-top:10px}
-.footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:12px}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,10,25,0.65);display:flex;justify-content:center;align-items:center;padding:16px;z-index:10}
+.card{background:#ffffff;width:100%;max-width:420px;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.45);position:relative}
+.top{background:#0a0a1a;padding:18px 20px 8px;text-align:center}
+.top img{width:150px;max-width:80%;border-radius:12px}
+.top h2{color:white;font-size:21px;font-weight:800;margin:10px 0 12px}
+.shield{width:62px;height:62px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:16px auto 0;box-shadow:0 0 0 6px #f0fdf4}
+.body{padding:16px 22px 8px}
+.name{font-size:24px;font-weight:800;text-align:center;color:#0f172a}
+.badge{background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:20px;font-weight:700;font-size:13px;display:inline-block;margin-top:8px}
+.center{text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eef2f7}
+.row:last-child{border-bottom:none}
+.label{color:#64748b;font-size:13px;font-weight:600;text-transform:uppercase}
+.value{font-weight:700;font-size:16px;color:#0f172a;text-align:right}
+.verified{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;text-align:center;color:#16a34a;font-weight:800;margin:12px 22px 0}
+.footer{text-align:center;color:#94a3b8;font-size:11px;padding:14px;letter-spacing:0.5px}
+.close{position:absolute;top:10px;right:12px;font-size:18px;text-decoration:none;color:white;background:rgba(255,255,255,0.2);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2}
 </style>
 </head>
 <body>
@@ -20,20 +32,14 @@ iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none}
 <div class="overlay">
 <div class="card">
 <a class="close" href="https://adhixxtech01.github.io/AdhixxTech/?v=2">✕</a>
+<div class="top">
+<img src="https://adhixxtech01.github.io/AdhixxTech/WhatsApp%20Image%202026-12-22%20at%202.28.57%20PM.jpeg" alt="ADHIXX TECHNOLOGIES">
 <h2>Certificate Verified</h2>
-<div style="font-size:50px;margin:10px 0">🛡️</div>
-<div id="result" style="text-align:left;border:1.5px solid #e2e8f0;border-radius:15px;padding:18px;margin-top:5px"></div>
-<div class="footer">Verified by ADHIXX TECHNOLOGIES</div>
 </div>
-</div>
-<script>
-var p=new URLSearchParams(window.location.search);
-var name=p.get("name")||"";
-var domain=p.get("domain")||"";
-var duration=p.get("duration")||"";
-var date=p.get("date")||"";
-var r=document.getElementById("result");
-r.innerHTML="<div style='display:flex;gap:12px'><div style='font-size:30px;background:#dcfce7;min-width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center'>✅</div><div><b style='font-size:24px'>"+name+"</b><br><span style='background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:8px'>✔ Verified</span><br><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block'>💼 Domain= "+domain+"</span><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px'>⏳ Duration= "+duration+"</span><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px'>📅 Date= "+date+"</span><div style='color:#16a34a;text-align:center;font-weight:900;margin-top:14px'>Verified & Certified</div></div></div>";
-</script>
-</body>
-</html>
+<div class="shield">🛡️</div>
+<div class="body">
+<div class="center"><div class="name" id="nameTop"></div><span class="badge">✔ Verified</span></div>
+<div style="margin-top:14px">
+<div class="row"><span class="label">Name</span><span class="value" id="vName"></span></div>
+<div class="row"><span class="label">Domain</span><span class="value" id="vDomain"></span></div>
+<div class="row">
