@@ -10,19 +10,17 @@ body{font-family:Arial,sans-serif;background:#0a1128;overflow:hidden}
 iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none}
 .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);display:flex;justify-content:center;align-items:center;padding:15px;z-index:10}
 .card{background:white;width:100%;max-width:440px;border-radius:22px;padding:22px;text-align:center;position:relative}
-.close{position:absolute;top:12px;right:15px;font-size:24px;font-weight:bold;text-decoration:none;color:#000;background:#f1f5f9;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.card h2{font-size:26px;font-weight:900;margin:8px 0 0}
-.logo{width:150px;max-width:80%;border-radius:12px;margin:0 auto;display:block}
-.check{width:60px;height:60px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:14px auto 0}
-.name{font-size:24px;font-weight:800;margin-top:8px}
-.badge{background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:8px}
-.info{text-align:left;margin-top:14px}
-.row{padding:11px 0;border-bottom:1px solid #eef2f7}
-.row:last-child{border-bottom:none}
-.label{color:#64748b;font-size:13px}
-.value{font-weight:800;font-size:18px}
-.verified{color:#16a34a;text-align:center;font-weight:900;margin-top:14px}
-.footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:12px}
+.close{position:absolute;top:12px;right:15px;font-size:22px;font-weight:bold;text-decoration:none;color:#000;background:#f1f5f9;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo{width:150px;max-width:75%;border-radius:12px;margin:0 auto;display:block}
+.card h2{font-size:28px;font-weight:900;margin:12px 0 16px}
+.profile{display:flex;align-items:flex-start;gap:12px;text-align:left;border:1px solid #e2e8f0;border-radius:16px;padding:16px}
+.check{width:48px;height:48px;min-width:48px;background:#dcfce7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.name{font-size:24px;font-weight:900}
+.badge{background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:20px;font-weight:800;display:inline-block;margin-top:6px;font-size:14px}
+.pills{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pill{background:#f1f5f9;padding:11px 18px;border-radius:20px;font-weight:800;font-size:17px}
+.verified{color:#16a34a;text-align:center;font-weight:900;margin-top:18px;font-size:20px}
+.footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -32,14 +30,17 @@ iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none}
 <a class="close" href="https://adhixxtech01.github.io/AdhixxTech/?v=2">✕</a>
 <img class="logo" src="https://adhixxtech01.github.io/AdhixxTech/WhatsApp%20Image%202026-12-22%20at%202.28.57%20PM.jpeg" alt="ADHIXX">
 <h2>Certificate Verified</h2>
+<div class="profile">
 <div class="check">✅</div>
+<div>
 <div class="name" id="nameTop"></div>
 <span class="badge">✔ Verified</span>
-<div class="info">
-<div class="row"><div class="label">Name</div><div class="value" id="vName"></div></div>
-<div class="row"><div class="label">Domain</div><div class="value" id="vDomain"></div></div>
-<div class="row"><div class="label">Duration</div><div class="value" id="vDuration"></div></div>
-<div class="row"><div class="label">Date</div><div class="value" id="vDate"></div></div>
+</div>
+</div>
+<div class="pills">
+<div class="pill">💼 Domain = <span id="vDomain"></span></div>
+<div class="pill">⏳ Duration = <span id="vDuration"></span></div>
+<div class="pill">📅 Date = <span id="vDate"></span></div>
 </div>
 <div class="verified">Verified & Certified</div>
 <div class="footer">Verified by ADHIXX TECHNOLOGIES</div>
@@ -52,7 +53,6 @@ var domain=p.get("domain")||"";
 var duration=p.get("duration")||"";
 var date=p.get("date")||"";
 document.getElementById("nameTop").textContent=name;
-document.getElementById("vName").textContent=name;
 document.getElementById("vDomain").textContent=domain;
 document.getElementById("vDuration").textContent=duration;
 document.getElementById("vDate").textContent=date;
