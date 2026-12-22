@@ -6,23 +6,23 @@
 <style>
 *{margin:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#1E2A6B;padding:15px;min-height:100vh}
-.logo{color:#fff;text-align:center;font-size:24px;font-weight:900;margin:15px 0}
+.logo{color:#fff;text-align:center;font-size:26px;font-weight:900;margin:18px 0}
 .logo span{color:#60A5FA}
-.card{background:#fff;border-radius:22px;padding:28px 20px;max-width:420px;margin:10px auto;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.card{background:#fff;border-radius:24px;padding:30px 22px;max-width:420px;margin:auto;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.3)}
 .title{font-size:22px;font-weight:900;color:#111}
-.shield{width:72px;height:72px;background:#00B37A;border-radius:50%;color:#fff;font-size:40px;line-height:72px;margin:15px auto}
+.shield{width:75px;height:75px;background:#00B37A;border-radius:50%;color:#fff;font-size:42px;line-height:75px;margin:16px auto}
 .sub{color:#666;font-size:14px}
-.name{font-size:30px;font-weight:900;color:#111;margin:12px 0;line-height:1.1}
-.badge{display:inline-block;background:#DFF7EC;color:#007A52;padding:8px 16px;border-radius:30px;font-weight:800;font-size:14px}
-.pills{margin:15px 0}
-.pill{display:inline-block;background:#F1F3F5;color:#333;padding:9px 15px;border-radius:20px;margin:5px;font-weight:700;font-size:14px}
-.detail{background:#F8F9FA;border-radius:15px;padding:15px;text-align:left;margin-top:10px}
-.detail div{padding:7px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;font-size:15px}
-.detail div:last-child{border:none}
-.detail b{color:#111;text-align:right}
-.green{color:#00B37A;font-weight:900;margin-top:15px;font-size:18px}
-.msme{background:#00C853;color:#fff;padding:11px;border-radius:12px;font-weight:900;font-size:13px;margin-top:18px;line-height:1.5}
+.name{font-size:32px;font-weight:900;color:#111;margin:12px 0;line-height:1.1;text-transform:capitalize}
+.badge{display:inline-block;background:#DFF7EC;color:#007A52;padding:8px 18px;border-radius:30px;font-weight:800;font-size:14px}
+.box{background:#F8F9FA;border-radius:16px;padding:16px;text-align:left;margin-top:18px}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee;font-size:15px}
+.row:last-child{border:none}
+.row span{color:#666}
+.row b{color:#111;text-align:right}
+.status{text-align:center;color:#00B37A;font-weight:900;font-size:19px;margin-top:16px}
+.msme{background:#00C853;color:#fff;padding:12px;border-radius:12px;font-weight:900;font-size:13px;margin-top:18px;line-height:1.5}
 .btn{display:block;background:#0A1A4A;color:#fff;padding:14px;border-radius:30px;font-weight:900;margin-top:18px;text-decoration:none}
+#loading{color:#666;margin:20px 0}
 </style>
 </head>
 <body>
@@ -30,36 +30,57 @@ body{background:#1E2A6B;padding:15px;min-height:100vh}
 <div class="card">
 <div class="title">Verify Certificate</div>
 <div class="shield">✓</div>
+<div id="loading">Verifying from Google Sheet...</div>
+<div id="content" style="display:none">
 <div class="sub">Certificate is Genuine & Verified</div>
-<div class="name" id="name">Student Name</div>
+<div class="name" id="name">-</div>
 <span class="badge">✔ Verified</span>
-<div class="pills">
-<span class="pill" id="domain">Domain</span>
-<span class="pill" id="duration">Duration</span>
+<div class="box">
+<div class="row"><span>Intern Name</span><b id="sName">-</b></div>
+<div class="row"><span>Domain</span><b id="sDomain">-</b></div>
+<div class="row"><span>Duration</span><b id="sDuration">-</b></div>
+<div class="row"><span>Date</span><b id="sDate">-</b></div>
+<div class="row"><span>Internship</span><b style="color:green">✔ Completed</b></div>
 </div>
-<div class="detail">
-<div><span>Name</span><b id="name2">-</b></div>
-<div><span>Domain</span><b id="domain2">-</b></div>
-<div><span>Duration</span><b id="duration2">-</b></div>
-<div><span>Date</span><b id="date">-</b></div>
-<div><span>Status</span><b style="color:green">✔ Completed</b></div>
+<div class="status">Verified & Certified</div>
 </div>
-<div class="green">Verified & Certified</div>
+<div id="notfound" style="display:none;color:red;font-weight:800;margin:20px 0">❌ Student Not Found in Records</div>
 <div class="msme">🇮🇳 GOVT. RECOGNISED BY MSME<br>UDYAM-MH-26-1296810</div>
 <a class="btn" href="index.html">Back to Website →</a>
 </div>
+
 <script>
-const p = new URLSearchParams(location.search);
-const name = p.get('name') || 'Student Name';
-const domain = p.get('domain') || 'Domain';
-const duration = p.get('duration') || 'Duration';
-const date = p.get('date') || '-';
-document.getElementById('name').innerText = name;
-document.getElementById('name2').innerText = name;
-document.getElementById('domain').innerText = domain;
-document.getElementById('domain2').innerText = domain;
-document.getElementById('duration').innerText = duration;
-document.getElementById('duration2').innerText = duration;
-document.getElementById('date').innerText = date;
+// 👇 PASTE YOUR GOOGLE SHEET CSV LINK HERE
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/export?format=csv";
+
+const params = new URLSearchParams(location.search);
+const searchName = (params.get('name') || '').toLowerCase().trim();
+
+async function load(){
+  try{
+    const res = await fetch(SHEET_URL);
+    const text = await res.text();
+    const rows = text.split('\n').slice(1);
+    let found = null;
+    for(let r of rows){
+      const cols = r.split(',').map(c=>c.trim().replace(/"/g,''));
+      if(cols[0] && cols[0].toLowerCase() === searchName){ found = cols; break; }
+    }
+    document.getElementById('loading').style.display='none';
+    if(found){
+      document.getElementById('content').style.display='block';
+      document.getElementById('name').innerText = found[0];
+      document.getElementById('sName').innerText = found[0];
+      document.getElementById('sDomain').innerText = found[1] || '-';
+      document.getElementById('sDuration').innerText = found[2] || '-';
+      document.getElementById('sDate').innerText = found[3] || '-';
+    } else {
+      document.getElementById('notfound').style.display='block';
+    }
+  }catch(e){
+    document.getElementById('loading').innerText = 'Error loading sheet. Check SHEET_URL.';
+  }
+}
+load();
 </script>
 </body></html>
