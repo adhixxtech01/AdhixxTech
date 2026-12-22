@@ -6,29 +6,33 @@
 <title>ADHIXX TECH - Verified</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#0a1128;overflow:hidden}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0a1128;overflow:hidden}
 iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none}
-.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);display:flex;justify-content:center;align-items:center;padding:15px;z-index:10}
-.card{background:white;width:100%;max-width:440px;border-radius:22px;padding:22px;text-align:center;position:relative}
-.close{position:absolute;top:12px;right:15px;font-size:22px;font-weight:bold;text-decoration:none;color:#000;background:#f1f5f9;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.logo{width:150px;max-width:75%;border-radius:12px;margin:0 auto;display:block}
-.card h2{font-size:28px;font-weight:900;margin:12px 0 16px}
-.profile{display:flex;align-items:flex-start;gap:12px;text-align:left;border:1px solid #e2e8f0;border-radius:16px;padding:16px}
-.check{width:48px;height:48px;min-width:48px;background:#dcfce7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px}
-.name{font-size:24px;font-weight:900}
-.badge{background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:20px;font-weight:800;display:inline-block;margin-top:6px;font-size:14px}
-.pills{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.pill{background:#f1f5f9;padding:11px 18px;border-radius:20px;font-weight:800;font-size:17px}
-.verified{color:#16a34a;text-align:center;font-weight:900;margin-top:18px;font-size:20px}
-.footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:12px}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,10,25,0.65);display:flex;justify-content:center;align-items:center;padding:14px;z-index:10}
+.card{background:#fff;width:100%;max-width:360px;border-radius:20px;padding:16px 18px 14px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,0.4)}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start}
+.logo-corner{width:62px;border-radius:8px}
+.close{font-size:18px;text-decoration:none;color:#000;background:#f1f5f9;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.card h2{font-size:22px;font-weight:900;text-align:center;margin:6px 0 12px;color:#0f172a}
+.profile{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px}
+.check{width:42px;height:42px;min-width:42px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.name{font-size:20px;font-weight:900;line-height:1.1}
+.badge{background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:20px;font-weight:800;display:inline-block;margin-top:4px;font-size:12px}
+.pills{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.pill{background:#f1f5f9;padding:9px 14px;border-radius:18px;font-weight:700;font-size:14.5px;text-align:center}
+.pill b{color:#0f172a}
+.verified{background:#dcfce7;color:#15803d;text-align:center;font-weight:900;margin-top:12px;font-size:15px;padding:9px;border-radius:10px;border:1px solid #bbf7d0}
+.footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:10px;letter-spacing:.3px}
 </style>
 </head>
 <body>
 <iframe src="https://adhixxtech01.github.io/AdhixxTech/?v=2"></iframe>
 <div class="overlay">
 <div class="card">
+<div class="top-row">
 <a class="close" href="https://adhixxtech01.github.io/AdhixxTech/?v=2">✕</a>
-<img class="logo" src="https://adhixxtech01.github.io/AdhixxTech/WhatsApp%20Image%202026-12-22%20at%202.28.57%20PM.jpeg" alt="ADHIXX">
+<img class="logo-corner" src="https://adhixxtech01.github.io/AdhixxTech/WhatsApp%20Image%202026-12-22%20at%202.28.57%20PM.jpeg" alt="ADHIXX">
+</div>
 <h2>Certificate Verified</h2>
 <div class="profile">
 <div class="check">✅</div>
@@ -38,11 +42,11 @@ iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none}
 </div>
 </div>
 <div class="pills">
-<div class="pill">💼 Domain = <span id="vDomain"></span></div>
-<div class="pill">⏳ Duration = <span id="vDuration"></span></div>
-<div class="pill">📅 Date = <span id="vDate"></span></div>
+<div class="pill">💼 Domain = <b id="vDomain"></b></div>
+<div class="pill">⏳ Duration = <b id="vDuration"></b></div>
+<div class="pill">📅 Date = <b id="vDate"></b></div>
 </div>
-<div class="verified">Verified & Certified</div>
+<div class="verified">✓ Verified & Certified</div>
 <div class="footer">Verified by ADHIXX TECHNOLOGIES</div>
 </div>
 </div>
