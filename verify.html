@@ -1,86 +1,40 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html>
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verify Certificate - ADHIXX.TECH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHIXX TECH - Verified</title>
 <style>
-*{margin:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#1E2A6B;padding:15px;min-height:100vh}
-.logo{color:#fff;text-align:center;font-size:26px;font-weight:900;margin:18px 0}
-.logo span{color:#60A5FA}
-.card{background:#fff;border-radius:24px;padding:30px 22px;max-width:420px;margin:auto;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.3)}
-.title{font-size:22px;font-weight:900;color:#111}
-.shield{width:75px;height:75px;background:#00B37A;border-radius:50%;color:#fff;font-size:42px;line-height:75px;margin:16px auto}
-.sub{color:#666;font-size:14px}
-.name{font-size:32px;font-weight:900;color:#111;margin:12px 0;line-height:1.1;text-transform:capitalize}
-.badge{display:inline-block;background:#DFF7EC;color:#007A52;padding:8px 18px;border-radius:30px;font-weight:800;font-size:14px}
-.box{background:#F8F9FA;border-radius:16px;padding:16px;text-align:left;margin-top:18px}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee;font-size:15px}
-.row:last-child{border:none}
-.row span{color:#666}
-.row b{color:#111;text-align:right}
-.status{text-align:center;color:#00B37A;font-weight:900;font-size:19px;margin-top:16px}
-.msme{background:#00C853;color:#fff;padding:12px;border-radius:12px;font-weight:900;font-size:13px;margin-top:18px;line-height:1.5}
-.btn{display:block;background:#0A1A4A;color:#fff;padding:14px;border-radius:30px;font-weight:900;margin-top:18px;text-decoration:none}
-#loading{color:#666;margin:20px 0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0a1128;overflow:hidden}
+iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none;filter:blur(1px)}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);display:flex;justify-content:center;align-items:center;padding:15px;z-index:10}
+.card{background:white;color:black;width:100%;max-width:440px;border-radius:22px;padding:25px;text-align:center;position:relative}
+.close{position:absolute;top:12px;right:15px;font-size:24px;font-weight:bold;cursor:pointer;text-decoration:none;color:#000;background:#f1f5f9;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.card h2{font-size:28px;font-weight:900;margin-top:10px}
+.footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:12px}
 </style>
 </head>
 <body>
-<div class="logo">ADHIXX<span>.TECH</span></div>
+<iframe src="https://adhixxtech01.github.io/Adhixx-Tech/?v=151515"></iframe>
+<div class="overlay">
 <div class="card">
-<div class="title">Verify Certificate</div>
-<div class="shield">✓</div>
-<div id="loading">Verifying from Google Sheet...</div>
-<div id="content" style="display:none">
-<div class="sub">Certificate is Genuine & Verified</div>
-<div class="name" id="name">-</div>
-<span class="badge">✔ Verified</span>
-<div class="box">
-<div class="row"><span>Intern Name</span><b id="sName">-</b></div>
-<div class="row"><span>Domain</span><b id="sDomain">-</b></div>
-<div class="row"><span>Duration</span><b id="sDuration">-</b></div>
-<div class="row"><span>Date</span><b id="sDate">-</b></div>
-<div class="row"><span>Internship</span><b style="color:green">✔ Completed</b></div>
+<a class="close" href="https://adhixxtech01.github.io/Adhixx-Tech/?v=151515">✕</a>
+<h2>Certificate Verified</h2>
+<div id="result" style="text-align:left;border:1.5px solid #e2e8f0;border-radius:15px;padding:18px;margin-top:15px"></div>
+<div class="footer">Verified by ADHIXX TECHNOLOGIES</div>
 </div>
-<div class="status">Verified & Certified</div>
 </div>
-<div id="notfound" style="display:none;color:red;font-weight:800;margin:20px 0">❌ Student Not Found in Records</div>
-<div class="msme">🇮🇳 GOVT. RECOGNISED BY MSME<br>UDYAM-MH-26-1296810</div>
-<a class="btn" href="index.html">Back to Website →</a>
-</div>
-
 <script>
-// 👇 PASTE YOUR GOOGLE SHEET CSV LINK HERE
-const SHEET_URL = "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/export?format=csv";
-
-const params = new URLSearchParams(location.search);
-const searchName = (params.get('name') || '').toLowerCase().trim();
-
-async function load(){
-  try{
-    const res = await fetch(SHEET_URL);
-    const text = await res.text();
-    const rows = text.split('\n').slice(1);
-    let found = null;
-    for(let r of rows){
-      const cols = r.split(',').map(c=>c.trim().replace(/"/g,''));
-      if(cols[0] && cols[0].toLowerCase() === searchName){ found = cols; break; }
-    }
-    document.getElementById('loading').style.display='none';
-    if(found){
-      document.getElementById('content').style.display='block';
-      document.getElementById('name').innerText = found[0];
-      document.getElementById('sName').innerText = found[0];
-      document.getElementById('sDomain').innerText = found[1] || '-';
-      document.getElementById('sDuration').innerText = found[2] || '-';
-      document.getElementById('sDate').innerText = found[3] || '-';
-    } else {
-      document.getElementById('notfound').style.display='block';
-    }
-  }catch(e){
-    document.getElementById('loading').innerText = 'Error loading sheet. Check SHEET_URL.';
-  }
-}
-load();
+window.onload=function(){
+  var p=new URLSearchParams(window.location.search);
+  var name=p.get("name")||"";
+  var domain=p.get("domain")||"";
+  var duration=p.get("duration")||"";
+  var date=p.get("date")||"";
+  var r=document.getElementById("result");
+  r.innerHTML="<div style='display:flex;gap:12px'><div style='font-size:30px;background:#dcfce7;min-width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center'>✅</div><div><b style='font-size:24px'>"+name+"</b><br><span style='background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:8px'>✔ Verified</span><br><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block'>💼 "+domain+"</span><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px'>⏳ "+duration+"</span><br><span style='background:#f1f5f9;padding:7px 12px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:6px'>📅 "+date+"</span><div style='color:#16a34a;text-align:center;font-weight:900;margin-top:14px'>Verified & Certified</div></div></div>";
+};
 </script>
-</body></html>
+</body>
+</html>
