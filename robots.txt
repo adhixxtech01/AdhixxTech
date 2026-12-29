@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adhixxtech.online/sitemap.xml
